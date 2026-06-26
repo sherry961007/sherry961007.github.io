@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>墨雨凝 | 電子名片</title>
+  <meta name="description" content="墨雨凝的多語系個人電子名片網站">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="cursor-aura" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="回到首頁">
+      <span class="brand-mark">MYN</span>
+      <span data-i18n="brand">墨雨凝</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主要導覽">
+      <a href="#about" data-i18n="navAbout">關於</a>
+      <a href="#story" data-i18n="navStory">故事</a>
+      <a href="#contact" data-i18n="navContact">聯絡</a>
+    </nav>
+
+    <div class="controls" aria-label="網站控制">
+      <div class="language-switcher" aria-label="語言切換">
+        <button class="lang-btn active" type="button" data-lang="zh">繁</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="ko">한</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="切換深淺色主題">
+        <span class="theme-icon">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-i18n="eyebrow">Aespa Purple Inspired Digital Card</p>
+        <h1 class="hero-title reveal">
+          <span data-i18n="heroName">墨雨凝</span>
+          <span class="glitch" data-text="MO YU NING">MO YU NING</span>
+        </h1>
+        <p class="hero-subtitle reveal" data-i18n="heroSubtitle">
+          唱歌、跳舞、學習英文和韓文，追劇、追星、DIY、讀書，還有把每一天都過成 live my life 的練習生。
+        </p>
+        <div class="hero-actions reveal">
+          <a class="primary-action" href="#contact" data-i18n="ctaContact">聯絡我</a>
+          <a class="ghost-action" href="#about" data-i18n="ctaExplore">探索名片</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="墨雨凝虛擬形象">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="portrait-card">
+          <svg class="portrait" viewBox="0 0 360 460" role="img" aria-label="紫色未來感虛擬人物插畫">
+            <defs>
+              <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1a1028"/>
+                <stop offset="0.45" stop-color="#7a39ff"/>
+                <stop offset="1" stop-color="#f7b8ff"/>
+              </linearGradient>
+              <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#17121f"/>
+                <stop offset="1" stop-color="#9b5cff"/>
+              </linearGradient>
+              <radialGradient id="skin" cx="50%" cy="38%" r="65%">
+                <stop offset="0" stop-color="#ffe9f7"/>
+                <stop offset="1" stop-color="#d9a8d8"/>
+              </radialGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect x="28" y="32" width="304" height="396" rx="34" fill="rgba(255,255,255,.08)" stroke="#caa8ff"/>
+            <circle cx="180" cy="160" r="106" fill="url(#hair)"/>
+            <path d="M88 196 C82 104 118 58 184 55 C266 52 296 112 274 210 C256 172 227 138 188 102 C150 142 122 168 88 196Z" fill="url(#hair)"/>
+            <ellipse cx="180" cy="176" rx="73" ry="84" fill="url(#skin)"/>
+            <path d="M114 174 C128 156 144 152 160 166" fill="none" stroke="#33213f" stroke-width="6" stroke-linecap="round"/>
+            <path d="M200 166 C218 152 238 157 248 176" fill="none" stroke="#33213f" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="146" cy="184" r="7" fill="#2a173b"/>
+            <circle cx="222" cy="184" r="7" fill="#2a173b"/>
+            <path d="M161 220 C176 232 196 232 211 220" fill="none" stroke="#8b377d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M104 336 C122 268 152 250 180 250 C210 250 240 270 258 336 L284 428 L76 428 Z" fill="url(#jacket)"/>
+            <path d="M138 290 L180 420 L222 290" fill="none" stroke="#f4d6ff" stroke-width="8" opacity=".7"/>
+            <path d="M86 112 C122 136 212 128 276 82" stroke="#f7b8ff" stroke-width="7" stroke-linecap="round" opacity=".75" filter="url(#glow)"/>
+            <circle cx="80" cy="86" r="6" fill="#8effff" filter="url(#glow)"/>
+            <circle cx="284" cy="116" r="8" fill="#f7b8ff" filter="url(#glow)"/>
+            <text x="180" y="392" text-anchor="middle" fill="#ffffff" font-size="24" font-family="Arial, sans-serif" letter-spacing="5">MYN</text>
+          </svg>
+          <div class="scan-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-strip" aria-label="興趣列表">
+      <div class="marquee-track">
+        <span data-i18n="marquee">SINGING / DANCE / ENGLISH / KOREAN / DRAMA / FANDOM / DIY / READING / LIVE MY LIFE</span>
+        <span data-i18n="marqueeClone">SINGING / DANCE / ENGLISH / KOREAN / DRAMA / FANDOM / DIY / READING / LIVE MY LIFE</span>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="aboutEyebrow">About Me</p>
+        <h2 data-i18n="aboutTitle">關於我</h2>
+      </div>
+      <div class="about-grid">
+        <article class="glass-panel profile-panel reveal">
+          <h3 data-i18n="profileTitle">虛擬人物設定</h3>
+          <p data-i18n="profileBody">
+            墨雨凝，20 歲，住在台北。白天是語言學習系學生，晚上是自學剪輯、舞蹈 cover 和手作飾品的創作人。
+          </p>
+          <ul class="bio-list">
+            <li><span data-i18n="bioCityLabel">城市</span><strong data-i18n="bioCity">台北 / 首爾之間的想像軌道</strong></li>
+            <li><span data-i18n="bioMoodLabel">個性</span><strong data-i18n="bioMood">慢熱、閃亮、很會做筆記</strong></li>
+            <li><span data-i18n="bioGoalLabel">目標</span><strong data-i18n="bioGoal">用三種語言記錄生活</strong></li>
+          </ul>
+        </article>
+
+        <div class="stats-grid reveal">
+          <article class="stat-card">
+            <span class="stat-number" data-count="128">0</span>
+            <p data-i18n="statSongs">練唱曲目</p>
+          </article>
+          <article class="stat-card">
+            <span class="stat-number" data-count="42">0</span>
+            <p data-i18n="statDances">舞蹈片段</p>
+          </article>
+          <article class="stat-card">
+            <span class="stat-number" data-count="365">0</span>
+            <p data-i18n="statLife">Live My Life 天數</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="storyEyebrow">Data Stream</p>
+        <h2 data-i18n="storyTitle">我的小宇宙</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <span>01</span>
+          <h3 data-i18n="timelineOneTitle">語言雷達</h3>
+          <p data-i18n="timelineOneBody">每天用英文寫三句日記、用韓文記一個心情單字，慢慢把世界變大。</p>
+        </article>
+        <article class="timeline-item reveal">
+          <span>02</span>
+          <h3 data-i18n="timelineTwoTitle">舞台練習</h3>
+          <p data-i18n="timelineTwoBody">喜歡 K-pop 舞蹈、R&B 唱腔和紫色舞台燈，夢想做一支完整 cover MV。</p>
+        </article>
+        <article class="timeline-item reveal">
+          <span>03</span>
+          <h3 data-i18n="timelineThreeTitle">DIY 星球</h3>
+          <p data-i18n="timelineThreeBody">會做串珠、貼鑽手機殼、手帳拼貼，把追星回憶變成可以收藏的碎片。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gallery" aria-label="風格卡片">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="galleryEyebrow">Mood Board</p>
+        <h2 data-i18n="galleryTitle">風格碎片</h2>
+      </div>
+      <div class="mood-grid">
+        <article class="mood-card reveal">
+          <span class="mood-icon">✦</span>
+          <h3 data-i18n="moodOneTitle">應援紫</h3>
+          <p data-i18n="moodOneBody">紫、銀、霓虹藍交錯，像演唱會開場前的心跳。</p>
+        </article>
+        <article class="mood-card reveal">
+          <span class="mood-icon">◇</span>
+          <h3 data-i18n="moodTwoTitle">筆記控</h3>
+          <p data-i18n="moodTwoBody">喜歡把單字、劇名、歌詞和靈感整理成漂亮頁面。</p>
+        </article>
+        <article class="mood-card reveal">
+          <span class="mood-icon">✧</span>
+          <h3 data-i18n="moodThreeTitle">追劇雷達</h3>
+          <p data-i18n="moodThreeBody">週末固定追劇，偏愛青春、懸疑和有漂亮配樂的故事。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-panel reveal">
+        <div>
+          <p class="eyebrow" data-i18n="contactEyebrow">Contact Me</p>
+          <h2 data-i18n="contactTitle">聯絡我</h2>
+          <p data-i18n="contactBody">這些是假資料，可以之後替換成真實帳號。歡迎寄信合作 cover、語言交換或手作企劃。</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:moyuning@example.com">moyuning@example.com</a>
+          <a href="#" aria-label="Instagram">Instagram @moyu.glow</a>
+          <a href="#" aria-label="TikTok">TikTok @moyuning.live</a>
+          <a href="#" aria-label="Line">LINE moyu_ning</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footer">© 2026 墨雨凝。用紫色光譜收藏日常。</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
